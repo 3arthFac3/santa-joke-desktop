@@ -1,0 +1,43 @@
+{
+  "name": "santa-joke",
+  "productName": "SantaJoke",
+  "version": "1.2.0",
+  "description": "A mischievous Santa animation and snowfall for the Windows desktop.",
+  "author": "SantaJoke",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "npmRebuild": false,
+    "appId": "bg.santajoke.desktop",
+    "electronVersion": "33.2.1",
+    "files": [
+      "main.js",
+      "scene.html",
+      "scene.js",
+      "flake.png",
+      "burp.ogg"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "SantaJoke-Setup-${version}.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Santa Joke"
+    }
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  }
+}
